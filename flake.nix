@@ -4,8 +4,8 @@
   inputs = {
 
     # Stable Channel
-    nixpkgs.url = "github:NixOS/nixpkgs/release-25.11";
-    nixpkgsStable.url = "github:NixOS/nixpkgs/release-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
+    nixpkgsStable.url = "github:NixOS/nixpkgs/release-26.05";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Additonal Flake Config
@@ -13,7 +13,7 @@
     # Home Manager
     # For Home Configurations
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgsStable";
     };
 
@@ -46,7 +46,7 @@
     # URL - https://github.com/LnL7/nix-darwin
     # For MacOS Configuration
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
