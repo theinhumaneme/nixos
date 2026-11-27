@@ -103,6 +103,10 @@
         };
     in
     {
+      formatter = lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
+        system: nixpkgs.legacyPackages.${system}.nixfmt-tree
+      );
+
       nixosConfigurations = {
         ThinkPadT16 = mkNixosHost "ThinkPadT16";
         SER7 = mkNixosHost "SER7";
