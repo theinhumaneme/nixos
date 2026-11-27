@@ -49,6 +49,10 @@
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    #
+    # nix-homebrew: installs and pins Homebrew itself on the Mac
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
   };
   outputs =
     {
@@ -138,6 +142,7 @@
             # Determinate's nix-darwin module: writes determinate-nix.customSettings
             # to /etc/nix/nix.custom.conf, the file Determinate Nix reads for user settings
             determinate.darwinModules.default
+            inputs.nix-homebrew.darwinModules.nix-homebrew
           ];
         };
       };

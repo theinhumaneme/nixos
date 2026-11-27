@@ -7,6 +7,8 @@
   ...
 }:
 {
+  imports = [ ./homebrew.nix ];
+
   # Nix settings shared with the NixOS hosts. Under Determinate Nix, nix-darwin
   # runs with nix.enable = false, so nix.settings would be ignored here; they go
   # through Determinate's module instead. Each key is written as extra-<key> so
