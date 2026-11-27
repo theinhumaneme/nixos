@@ -11,7 +11,6 @@
     autoMigrate = true;
     trust = {
       formulae = [ "sass/sass/sass" ];
-      taps = [ "dart-lang/dart" ];
     };
   };
 
@@ -31,12 +30,10 @@
     };
 
     taps = [
-      "dart-lang/dart"
       "sass/sass"
     ];
 
     brews = [
-      "dart-lang/dart/dart"
       "ffmpeg"
       "mole"
       "nvm"
