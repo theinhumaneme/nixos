@@ -158,6 +158,9 @@
             )
             ./hosts/MacBookPro14/MacBookPro14.nix
             home-manager.darwinModules.home-manager
+            # Determinate's nix-darwin module: writes determinate-nix.customSettings
+            # to /etc/nix/nix.custom.conf, the file Determinate Nix reads for user settings
+            determinate.darwinModules.default
           ];
         };
       };

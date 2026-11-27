@@ -7,9 +7,14 @@
   ...
 }:
 {
-  imports = [
-    ../common/nix.nix
-  ];
+  # Nix settings shared with the NixOS hosts. Under Determinate Nix, nix-darwin
+  # runs with nix.enable = false, so nix.settings would be ignored here; they go
+  # through Determinate's module instead. Each key is written as extra-<key> so
+  # it adds to Determinate's defaults (e.g. the cache.nixos.org signing key)
+  # rather than replacing them.
+  determinate-nix.customSettings = lib.mapAttrs' (
+    name: value: lib.nameValuePair "extra-${name}" value
+  ) (import ../common/nix-settings.nix);
 
   environment.systemPackages = with pkgs; [ ];
 
