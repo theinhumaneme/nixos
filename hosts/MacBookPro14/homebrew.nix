@@ -36,7 +36,6 @@
     brews = [
       "ffmpeg"
       "mole"
-      "nvm"
       "sass/sass/sass"
       "watch"
     ];
