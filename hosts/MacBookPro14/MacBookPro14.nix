@@ -24,6 +24,8 @@
   # zsh is already the macOS login shell; this manages /etc/zshrc so Nix paths load
   programs.zsh.enable = true;
 
+  security.pam.services.sudo_local.touchIdAuth = true;
+
   users.users.kalyanmudumby = {
     home = "/Users/kalyanmudumby";
   };
