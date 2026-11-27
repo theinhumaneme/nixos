@@ -9,7 +9,7 @@
     tools.enable = true;
     java.enable = false;
     nodejs.enable = false;
-    python.enable = false;
+    python.enable = true;
     rust.enable = false;
     podman.enable = false;
     jetbrains.enable = false;
