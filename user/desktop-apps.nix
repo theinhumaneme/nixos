@@ -23,7 +23,6 @@
       loupe # Gnome Image Viewer
       newsflash # RSS Reader
       papers # PDF Viewer
-      papers # latest document-viewer
       resources # Gnome Resources
       varia # Download Manager Based on aria2c and yt-dlp
       eyedropper # gnome-color-picker

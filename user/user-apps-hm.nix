@@ -5,6 +5,8 @@
   ...
 }:
 {
+  home.packages = [ pkgsUnstable.telegram-desktop ];
+
   programs = {
     obsidian = {
       enable = true;

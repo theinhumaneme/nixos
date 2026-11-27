@@ -4,10 +4,5 @@
   ...
 }:
 {
-  home.packages = (
-    (with pkgsStable; [ ])
-    ++ (with pkgsUnstable; [
-      telegram-desktop
-    ])
-  );
+  home.packages = ((with pkgsStable; [ ]) ++ (with pkgsUnstable; [ ]));
 }

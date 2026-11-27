@@ -18,7 +18,6 @@
         libreoffice-qt6-fresh
         mpv
         spotify
-        telegram-desktop
         zoom-us
         slack
       ]);

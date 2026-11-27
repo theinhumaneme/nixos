@@ -19,8 +19,6 @@
         with pkgs;
         [
           openssl
-          stow
-          tree
         ]
         ++ (with pkgsUnstable; [
         ]);
