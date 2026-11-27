@@ -9,6 +9,7 @@
   home.packages = (
     lib.optionals enablePodman [
       pkgsUnstable.podman
+      pkgsUnstable.podman-compose
     ]
   );
 }
