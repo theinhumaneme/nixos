@@ -51,6 +51,7 @@
       "claude-code"
       "codex"
       "github"
+      "handy"
       "mactex"
       "microsoft-teams"
       "pearcleaner"
