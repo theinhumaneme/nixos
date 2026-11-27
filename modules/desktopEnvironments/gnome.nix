@@ -55,6 +55,5 @@
         gnomeExtensions.clipboard-history
       ])
       ++ import ./file-manager-packages.nix pkgs;
-    # home-manager.users."${userName}" = import ./home-gnome.nix { inherit pkgs pkgsUnstable; };
   };
 }
