@@ -42,14 +42,6 @@
     };
 
     #
-    # NixVim
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      # If using a stable channel you can use `url = "github:nix-community/nixvim/nixos-<version>"`
-      inputs.nixpkgs.follows = "nixpkgsUnstable";
-    };
-
-    #
     # Nix Darwin
     # URL - https://github.com/LnL7/nix-darwin
     # For MacOS Configuration
@@ -67,7 +59,6 @@
       home-manager,
       zen-browser,
       determinate,
-      nixvim,
       nix-darwin,
       ...
     }@inputs:
@@ -106,7 +97,6 @@
           };
           modules = [
             ./hosts/ThinkPadT16/ThinkPadT16.nix
-            nixvim.nixosModules.nixvim
             home-manager.nixosModules.home-manager
             (
               { ... }:
@@ -132,7 +122,6 @@
           };
           modules = [
             ./hosts/SER7/SER7.nix
-            nixvim.nixosModules.nixvim
             home-manager.nixosModules.home-manager
             (
               { ... }:
