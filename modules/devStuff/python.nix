@@ -1,7 +1,7 @@
 {
+  config,
   lib,
   pkgsUnstable,
-  enablePythonTooling,
   ...
 }:
 # Python projects are managed through uv, following the nixpkgs manual:
@@ -23,18 +23,22 @@
 let
   python = pkgsUnstable.python3;
 in
-lib.mkIf enablePythonTooling {
-  programs.uv = {
-    enable = true;
-    package = pkgsUnstable.uv;
+{
+  options.dev.python.enable = lib.mkEnableOption "Python tooling";
+
+  config = lib.mkIf config.dev.python.enable {
+    programs.uv = {
+      enable = true;
+      package = pkgsUnstable.uv;
+    };
+
+    home.packages = [ python ];
+
+    home.sessionVariables = {
+      UV_PYTHON = "${python}/bin/python3";
+      UV_PYTHON_DOWNLOADS = "never";
+    };
+
+    home.sessionPath = [ "$HOME/.local/bin" ];
   };
-
-  home.packages = [ python ];
-
-  home.sessionVariables = {
-    UV_PYTHON = "${python}/bin/python3";
-    UV_PYTHON_DOWNLOADS = "never";
-  };
-
-  home.sessionPath = [ "$HOME/.local/bin" ];
 }

@@ -1,22 +1,14 @@
 {
-  lib,
-  ...
-}:
-let
-  enableAutoCpuFreq = false;
-  enableDocker = true;
-  enableTLP = false;
-in
-{
-  _module.args = {
-    inherit
-      enableDocker
-      ;
-  };
+  imports = [
+    ../../modules/auto-cpufreq.nix
+    ../../modules/devStuff/docker.nix
+    ../../modules/tlp.nix
+  ];
 
-  imports =
-    [ ]
-    ++ lib.optionals enableAutoCpuFreq [ ../../modules/auto-cpufreq.nix ]
-    ++ lib.optionals enableDocker [ ../../modules/devStuff/docker.nix ]
-    ++ lib.optionals enableTLP [ ../../modules/tlp.nix ];
+  dev.docker.enable = true;
+
+  power = {
+    autoCpufreq.enable = false;
+    tlp.enable = false;
+  };
 }

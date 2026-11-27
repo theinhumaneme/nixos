@@ -1,20 +1,17 @@
 {
+  config,
   lib,
   pkgs,
   pkgsUnstable,
-  enableRTooling,
   ...
 }:
 {
-  home.packages = (
-    lib.optionals enableRTooling (
-      with pkgs;
-      [
-        R
-      ]
-      ++ (with pkgsUnstable; [
-        rstudio
-      ])
-    )
-  );
+  options.dev.r.enable = lib.mkEnableOption "R and RStudio";
+
+  config = lib.mkIf config.dev.r.enable {
+    home.packages = [
+      pkgs.R
+      pkgsUnstable.rstudio
+    ];
+  };
 }

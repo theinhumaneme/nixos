@@ -1,21 +1,22 @@
+# NixOS module (imported from hosts/<host>/devConfig-nixos.nix).
 {
+  config,
   lib,
   pkgsUnstable,
   userName,
-  enableDocker,
   ...
 }:
 {
-  # Virtualization for Docker
-  virtualisation.docker.enable = enableDocker;
-  users.users."${userName}" = {
-    extraGroups = lib.optionals enableDocker [ "docker" ];
+  options.dev.docker.enable = lib.mkEnableOption "Docker";
 
-    packages = (
-      lib.optionals enableDocker [
+  config = lib.mkIf config.dev.docker.enable {
+    virtualisation.docker.enable = true;
+    users.users."${userName}" = {
+      extraGroups = [ "docker" ];
+      packages = [
         pkgsUnstable.docker-compose
         pkgsUnstable.docker-buildx
-      ]
-    );
+      ];
+    };
   };
 }

@@ -1,15 +1,16 @@
 {
+  config,
   lib,
   pkgsUnstable,
-  enablePodman,
   ...
 }:
 {
+  options.dev.podman.enable = lib.mkEnableOption "Podman";
 
-  home.packages = (
-    lib.optionals enablePodman [
+  config = lib.mkIf config.dev.podman.enable {
+    home.packages = [
       pkgsUnstable.podman
       pkgsUnstable.podman-compose
-    ]
-  );
+    ];
+  };
 }

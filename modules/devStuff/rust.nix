@@ -1,18 +1,20 @@
 {
+  config,
   lib,
   pkgsUnstable,
-  enableRustTooling,
   ...
 }:
 {
-  home.packages = (
-    lib.optionals enableRustTooling [
-      pkgsUnstable.rustc
-      pkgsUnstable.cargo
-      pkgsUnstable.rust-analyzer
-      pkgsUnstable.clippy
-      pkgsUnstable.rustfmt
-      pkgsUnstable.cargo-bump
-    ]
-  );
+  options.dev.rust.enable = lib.mkEnableOption "Rust tooling";
+
+  config = lib.mkIf config.dev.rust.enable {
+    home.packages = with pkgsUnstable; [
+      rustc
+      cargo
+      rust-analyzer
+      clippy
+      rustfmt
+      cargo-bump
+    ];
+  };
 }

@@ -1,9 +1,13 @@
 {
+  config,
   lib,
   pkgs,
-  enableNodeJsTooling,
   ...
 }:
 {
-  home.packages = (lib.optionals enableNodeJsTooling [ pkgs.nodejs_22 ]);
+  options.dev.nodejs.enable = lib.mkEnableOption "Node.js";
+
+  config = lib.mkIf config.dev.nodejs.enable {
+    home.packages = [ pkgs.nodejs_22 ];
+  };
 }
