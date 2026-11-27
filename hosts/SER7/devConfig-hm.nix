@@ -8,6 +8,7 @@ let
   enableJavaTooling = true;
   enableNeoVim = false;
   enableNodeJsTooling = false;
+  enablePythonTooling = true;
   enableRustTooling = true;
   enableJetbrains = true;
   enableRTooling = false;
@@ -21,6 +22,7 @@ in
       enableDevTools
       enableJavaTooling
       enableNodeJsTooling
+      enablePythonTooling
       enableRustTooling
       enableJetbrains
       enableRTooling
@@ -36,6 +38,7 @@ in
     ++ lib.optionals enableJavaTooling [ ../../modules/devStuff/java.nix ]
     ++ lib.optionals enableNeoVim [ ../../modules/devStuff/neovim/neovim.nix ]
     ++ lib.optionals enableNodeJsTooling [ ../../modules/devStuff/nodejs.nix ]
+    ++ lib.optionals enablePythonTooling [ ../../modules/devStuff/python.nix ]
     ++ lib.optionals enableRustTooling [ ../../modules/devStuff/rust.nix ]
     ++ lib.optionals enableJetbrains [ ../../modules/devStuff/jetbrains.nix ]
     ++ lib.optionals enableRTooling [ ../../modules/devStuff/r.nix ]

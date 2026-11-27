@@ -9,6 +9,7 @@ let
   enableNodeJsTooling = false;
   enableRustTooling = true;
   enablePodman = false;
+  enablePythonTooling = true;
   enableJetbrains = true;
   enableRTooling = true;
   enableVSCode = true;
@@ -23,6 +24,7 @@ in
       enableNodeJsTooling
       enableRustTooling
       enablePodman
+      enablePythonTooling
       enableJetbrains
       enableRTooling
       enableVSCode
@@ -39,6 +41,7 @@ in
   ++ lib.optionals enableNodeJsTooling [ ../../modules/devStuff/nodejs.nix ]
   ++ lib.optionals enableRustTooling [ ../../modules/devStuff/rust.nix ]
   ++ lib.optionals enablePodman [ ../../modules/devStuff/podman.nix ]
+  ++ lib.optionals enablePythonTooling [ ../../modules/devStuff/python.nix ]
   ++ lib.optionals enableJetbrains [ ../../modules/devStuff/jetbrains.nix ]
   ++ lib.optionals enableRTooling [ ../../modules/devStuff/r.nix ]
   ++ lib.optionals enableZedEditor [ ../../modules/devStuff/zed.nix ]
