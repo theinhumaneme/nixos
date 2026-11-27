@@ -5,15 +5,15 @@
   ];
 
   dev = {
-    c.enable = true;
+    c.enable = false;
     tools.enable = true;
-    java.enable = true;
-    nodejs.enable = true;
-    python.enable = true;
-    rust.enable = true;
+    java.enable = false;
+    nodejs.enable = false;
+    python.enable = false;
+    rust.enable = false;
     podman.enable = false;
-    jetbrains.enable = true;
-    r.enable = true;
+    jetbrains.enable = false;
+    r.enable = false;
     vscode.enable = true;
     zed.enable = true;
   };
