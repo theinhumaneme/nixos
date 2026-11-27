@@ -81,6 +81,14 @@
             allowUnfree = true;
           };
         };
+      pkgsStableFor =
+        system:
+        import nixpkgsStable {
+          inherit system;
+          config = {
+            allowUnfree = true;
+          };
+        };
     in
     {
       nixosConfigurations = {
@@ -91,6 +99,7 @@
             hostName = "ThinkPadT16";
             hostMachine = "ThinkPadT16";
             pkgsUnstable = pkgsUnstableFor "x86_64-linux";
+            pkgsStable = pkgsStableFor "x86_64-linux";
             inherit self;
             inherit zen-browser;
             inherit inputs;
@@ -116,6 +125,7 @@
             hostName = "SER7";
             hostMachine = "SER7";
             pkgsUnstable = pkgsUnstableFor "x86_64-linux";
+            pkgsStable = pkgsStableFor "x86_64-linux";
             inherit self;
             inherit zen-browser;
             inherit inputs;
@@ -144,6 +154,7 @@
             hostName = "MacBookPro14";
             hostMachine = "MacBookPro14";
             pkgsUnstable = pkgsUnstableFor "aarch64-darwin";
+            pkgsStable = pkgsStableFor "aarch64-darwin";
             inherit self;
             inherit zen-browser;
             inherit inputs;
