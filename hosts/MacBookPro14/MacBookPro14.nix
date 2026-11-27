@@ -12,7 +12,7 @@
   # through Determinate's module instead. Each key is written as extra-<key> so
   # it adds to Determinate's defaults (e.g. the cache.nixos.org signing key)
   # rather than replacing them.
-  determinate-nix.customSettings = lib.mapAttrs' (
+  determinateNix.customSettings = lib.mapAttrs' (
     name: value: lib.nameValuePair "extra-${name}" value
   ) (import ../common/nix-settings.nix);
 
