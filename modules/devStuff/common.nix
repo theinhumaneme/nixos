@@ -9,7 +9,6 @@
 
   config = lib.mkIf config.dev.tools.enable {
     home.packages = with pkgsUnstable; [
-      gemini-cli
       git
       lazygit
       ripgrep

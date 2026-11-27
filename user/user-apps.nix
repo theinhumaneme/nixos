@@ -15,7 +15,6 @@
         bitwarden-desktop
         # element-desktop # Matrix Client
         gimp
-        libreoffice-qt6-fresh
         mpv
         spotify
         zoom-us
