@@ -9,7 +9,7 @@
     "${userName}" = {
       isNormalUser = true;
       description = "Kalyan Mudumby";
-      shell = pkgs.fish;
+      shell = pkgs.zsh;
       extraGroups = [
         "networkmanager"
         "wheel"

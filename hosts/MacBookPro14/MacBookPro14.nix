@@ -15,6 +15,9 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  # zsh is already the macOS login shell; this manages /etc/zshrc so Nix paths load
+  programs.zsh.enable = true;
+
   users.users.kalyanmudumby = {
     home = "/Users/kalyanmudumby";
   };
@@ -23,6 +26,8 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
+    # Move pre-existing dotfiles (e.g. ~/.zshrc) aside as *.hm-backup instead of failing
+    backupFileExtension = "hm-backup";
     extraSpecialArgs = {
       inherit pkgsUnstable;
       inherit pkgsStable;
@@ -30,7 +35,7 @@
     users.kalyanmudumby = {
       imports = [
         ./devConfig-hm.nix
-        ../common/fish.nix
+        ../common/zsh.nix
         ../../user/user-apps-hm.nix
       ];
       home.packages = [ pkgs.nerd-fonts.caskaydia-mono ];

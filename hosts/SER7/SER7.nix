@@ -25,11 +25,12 @@
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  home-manager.backupFileExtension = "hm-backup";
   home-manager.extraSpecialArgs = { inherit pkgsUnstable; };
   home-manager.users.${userName} = {
     imports = [
       ./devConfig-hm.nix
-      ../common/fish.nix
+      ../common/zsh.nix
       ../../user/user-apps-hm.nix
     ];
   };

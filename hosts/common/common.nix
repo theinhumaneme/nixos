@@ -1,7 +1,6 @@
 { pkgs, lib, ... }:
 {
   imports = [
-    ./fish.nix
     ./nix.nix
     ./steam.nix
     ../../user/desktop-apps.nix
@@ -94,6 +93,11 @@
     fwupd.enable = false;
     upower.enable = true;
   };
+
+  # zsh as the login shell (per-user config lives in ./zsh.nix via home-manager)
+  programs.zsh.enable = true;
+  # Expose zsh completions shipped by system packages
+  environment.pathsToLink = [ "/share/zsh" ];
 
   zramSwap = {
     enable = true;
