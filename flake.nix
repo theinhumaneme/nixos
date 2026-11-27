@@ -80,59 +80,32 @@
             allowUnfree = true;
           };
         };
+      mkNixosHost =
+        hostName:
+        lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = {
+            userName = "kalyanm";
+            inherit hostName;
+            hostMachine = hostName;
+            pkgsUnstable = pkgsUnstableFor "x86_64-linux";
+            pkgsStable = pkgsStableFor "x86_64-linux";
+            inherit self;
+            inherit zen-browser;
+            inherit inputs;
+          };
+          modules = [
+            ./hosts/common/common.nix
+            ./hosts/${hostName}/${hostName}.nix
+            home-manager.nixosModules.home-manager
+            determinate.nixosModules.default
+          ];
+        };
     in
     {
       nixosConfigurations = {
-        ThinkPadT16 = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            userName = "kalyanm";
-            hostName = "ThinkPadT16";
-            hostMachine = "ThinkPadT16";
-            pkgsUnstable = pkgsUnstableFor "x86_64-linux";
-            pkgsStable = pkgsStableFor "x86_64-linux";
-            inherit self;
-            inherit zen-browser;
-            inherit inputs;
-          };
-          modules = [
-            ./hosts/ThinkPadT16/ThinkPadT16.nix
-            home-manager.nixosModules.home-manager
-            (
-              { ... }:
-              {
-                nixpkgs.config.allowUnfree = true;
-              }
-            )
-            # Load the Determinate module
-            determinate.nixosModules.default
-          ];
-        };
-        SER7 = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            userName = "kalyanm";
-            hostName = "SER7";
-            hostMachine = "SER7";
-            pkgsUnstable = pkgsUnstableFor "x86_64-linux";
-            pkgsStable = pkgsStableFor "x86_64-linux";
-            inherit self;
-            inherit zen-browser;
-            inherit inputs;
-          };
-          modules = [
-            ./hosts/SER7/SER7.nix
-            home-manager.nixosModules.home-manager
-            (
-              { ... }:
-              {
-                nixpkgs.config.allowUnfree = true;
-              }
-            )
-            # Load the Determinate module
-            determinate.nixosModules.default
-          ];
-        };
+        ThinkPadT16 = mkNixosHost "ThinkPadT16";
+        SER7 = mkNixosHost "SER7";
       };
 
       darwinConfigurations = {

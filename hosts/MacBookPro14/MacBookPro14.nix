@@ -19,6 +19,7 @@
   environment.systemPackages = with pkgs; [ ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfree = true;
 
   # zsh is already the macOS login shell; this manages /etc/zshrc so Nix paths load
   programs.zsh.enable = true;

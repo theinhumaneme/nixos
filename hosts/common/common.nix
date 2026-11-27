@@ -1,6 +1,17 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  userName,
+  hostName,
+  pkgsUnstable,
+  pkgsStable,
+  ...
+}:
 {
   imports = [
+    ./host-spec.nix
+    ../../modules/bluetooth.nix
+    ../../modules/sysctl-config.nix
     ./nix.nix
     ./steam.nix
     ../../user/desktop-apps.nix
@@ -9,6 +20,47 @@
     ../../modules/browser.nix
 
   ];
+
+  nixpkgs.config.allowUnfree = true;
+
+  hostSpec = {
+    useSpecializations = false;
+    defaultDesktop = "gnome";
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    backupFileExtension = "hm-backup";
+    extraSpecialArgs = { inherit pkgsUnstable pkgsStable; };
+    users.${userName}.imports = [
+      ./zsh.nix
+      ../../user/user-apps-hm.nix
+    ];
+  };
+
+  networking.hostName = hostName;
+  time.timeZone = "America/New_York";
+
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelParams = [
+    "amd_pstate=guided"
+    "nowatchdog"
+    "quiet"
+    "splash"
+  ];
+
+  services.displayManager.autoLogin.enable = false;
+  services.displayManager.autoLogin.user = userName;
+
+  # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
+  systemd.services = {
+    "autovt@tty1".enable = false;
+    "getty@tty1".enable = false;
+    NetworkManager-wait-online.enable = false;
+  };
+
+  services.printing.enable = false;
 
   # Select internationalisation properties.
   i18n = {
