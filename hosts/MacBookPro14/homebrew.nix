@@ -37,6 +37,7 @@
       "ffmpeg"
       "sass/sass/sass"
       "watch"
+      "dust"
     ];
 
     casks = [
