@@ -7,5 +7,6 @@
     localsend
     vlc-bin
     zoom-us
+    github-release
   ];
 }
