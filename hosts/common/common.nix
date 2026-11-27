@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   userName,
@@ -38,6 +39,9 @@
       ../../user/user-apps-hm.nix
     ];
   };
+
+  # Lets uv-managed Pythons and prebuilt wheels run on NixOS; only needed with Python tooling.
+  programs.nix-ld.enable = config.home-manager.users.${userName}.dev.python.enable;
 
   networking.hostName = hostName;
   time.timeZone = "America/New_York";
