@@ -54,6 +54,7 @@
       "prismlauncher"
       "whatsapp"
       "lulu"
+      "ladybird"
     ];
   };
 }
