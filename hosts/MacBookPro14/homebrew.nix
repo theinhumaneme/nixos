@@ -53,6 +53,7 @@
       "pearcleaner"
       "prismlauncher"
       "whatsapp"
+      "lulu"
     ];
   };
 }
