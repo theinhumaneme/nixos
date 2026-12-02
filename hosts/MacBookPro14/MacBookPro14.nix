@@ -18,7 +18,13 @@
     name: value: lib.nameValuePair "extra-${name}" value
   ) (import ../common/nix-settings.nix);
 
-  environment.systemPackages = with pkgs; [ ];
+  environment.systemPackages = with pkgsUnstable; [
+    dust
+    watch
+    texliveFull
+    lulu
+    mos
+  ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfree = true;

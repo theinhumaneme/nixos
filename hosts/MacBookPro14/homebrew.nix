@@ -36,8 +36,6 @@
     brews = [
       "ffmpeg"
       "sass/sass/sass"
-      "watch"
-      "dust"
     ];
 
     casks = [
@@ -48,14 +46,11 @@
       "codex"
       "github"
       "handy"
-      "mactex"
       "microsoft-teams"
       "pearcleaner"
       "prismlauncher"
       "whatsapp"
-      "lulu"
       "ladybird"
-      "mos"
     ];
   };
 }
