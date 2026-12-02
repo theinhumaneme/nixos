@@ -49,6 +49,7 @@
       "microsoft-teams"
       "pearcleaner"
       "prismlauncher"
+      "stremio"
       "whatsapp"
       "ladybird"
     ];
