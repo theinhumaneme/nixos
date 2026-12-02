@@ -11,7 +11,7 @@
   config = lib.mkIf config.dev.zed.enable {
     programs.zed-editor = {
       enable = true;
-      package = if pkgs.stdenv.isDarwin then pkgsUnstable.zed-editor else pkgsUnstable.zed-editor-fhs;
+      package = if pkgs.stdenv.hostPlatform.isDarwin then pkgsUnstable.zed-editor else pkgsUnstable.zed-editor-fhs;
     };
     home.packages = [
       pkgs.nixfmt
