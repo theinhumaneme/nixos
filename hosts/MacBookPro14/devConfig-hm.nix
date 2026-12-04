@@ -11,7 +11,7 @@
     nodejs.enable = false;
     python.enable = true;
     rust.enable = false;
-    podman.enable = false;
+    podman.enable = true;
     jetbrains.enable = false;
     r.enable = false;
     vscode.enable = true;
