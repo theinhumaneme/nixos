@@ -123,11 +123,14 @@
   # Services
 
   services = {
-    scx = {
+    scx-loader = {
       enable = lib.mkDefault true;
-      package = lib.mkDefault pkgs.scx.full;
-      scheduler = lib.mkDefault "scx_lavd";
-      extraArgs = lib.mkDefault [ "--autopower" ];
+      schedsPackages = lib.mkDefault [ pkgs.scx.full ];
+      config = {
+        default_sched = lib.mkDefault "scx_lavd";
+        default_mode = lib.mkDefault "Auto";
+        scheds.scx_lavd.auto_mode = lib.mkDefault [ "--autopower" ];
+      };
     };
     pulseaudio.enable = false;
 
