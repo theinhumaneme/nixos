@@ -28,7 +28,6 @@
       gnome-logs
       gnome-maps
       gnome-music
-      gnome-photos
       gnome-system-monitor
       gnome-tour
       seahorse
