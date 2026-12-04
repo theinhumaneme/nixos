@@ -11,6 +11,7 @@
     home.packages = [
       pkgsUnstable.podman
       pkgsUnstable.podman-compose
-    ];
+    ]
+    ++ lib.optional pkgsUnstable.stdenv.hostPlatform.isDarwin pkgsUnstable.vfkit;
   };
 }
